@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="DexMimicAnything: one hand–object co-tracking controller that learns in-hand skills from human demonstrations on primitive shapes and runs zero-shot on unseen tools.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ypEYSWwSJ7VIJo52Pn8ENTFNUBDekt8qk1BOBJIDLKM=' 'sha256-EMNy1zhJrfYTO6fBFZ1uY1ZvrdOV49xL+S8b0URLGgE=' 'sha256-NrHUIqaeHZ63dlqyhmk7ymX1W49cuVXpmd6CFsOoQfQ=' 'sha256-kxFCuXoakkaWmqYzlmZ5lFTek9wl+j96Yg5h2igupf0='; style-src 'self' 'sha256-f6JTZyKTZorfV29q1+olHYsomph7Gu2f/Lk4dKfHcxU=' 'sha256-vU7HpmuY7axprkBW5jMK93u2Eu0MZmNNgXBNxSnvfA8='; img-src 'self' data:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ypEYSWwSJ7VIJo52Pn8ENTFNUBDekt8qk1BOBJIDLKM=' 'sha256-EMNy1zhJrfYTO6fBFZ1uY1ZvrdOV49xL+S8b0URLGgE=' 'sha256-NrHUIqaeHZ63dlqyhmk7ymX1W49cuVXpmd6CFsOoQfQ=' 'sha256-kxFCuXoakkaWmqYzlmZ5lFTek9wl+j96Yg5h2igupf0='; style-src 'self' 'sha256-OQDPdsRzGyc8SAO+ePAVexRBGup2eAwAcXyOUUBlwl0=' 'sha256-vU7HpmuY7axprkBW5jMK93u2Eu0MZmNNgXBNxSnvfA8='; img-src 'self' data:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script id="segmented-player">/* A plain file GET per segment. The first file includes its initialization
    bytes, so a cold player can decode it before any other response arrives. */
 const DMASegments = (() => {
@@ -680,6 +680,7 @@ h3{margin:0;color:var(--ink);font-weight:600;letter-spacing:-.02em}
 .section-number{flex:none;color:var(--blue);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
 .section-header p,.level-subtitle{font-size:clamp(16px,1.35vw,20px);font-weight:400}
 .section-header p{margin:var(--section-description-gap) 0 0;line-height:1.55;color:var(--body);text-wrap:pretty}
+.method-section .section-header a{text-decoration:underline;text-underline-offset:.15em}
 .sim-caption{margin:12px 0 0;font-size:13px;color:var(--muted)}
 @media(max-width:760px){
   .section-header h2{font-size:clamp(24px,5.8vw,28px)}
@@ -2003,7 +2004,7 @@ svg .mu{fill:var(--muted)}svg .bd{fill:var(--body)}svg .grid{stroke:var(--line)}
   <div class="wrap wide">
     <header class="section-header reveal">
       <h2 id="method-title"><span class="section-number">05 /</span> <span>Method</span></h2>
-      <p>One policy learns to track hand and object motion through rollouts in a differentiable world model.</p>
+      <p>Following <a href="https://supermimic.github.io/">SuperMimic</a> (Qiayuan Liao et al., CoRL 2026), we train a tracking policy by backpropagating through short imagined rollouts in a differentiable world model. For in-hand manipulation, our model predicts how the hand and object move and whether at least two fingers touch the object.</p>
     </header>
     <div class="method reveal" id="methodfig"></div>
   </div>
